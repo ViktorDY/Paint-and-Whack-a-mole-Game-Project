@@ -14,7 +14,8 @@ public class TestPatternedTetrominoFactory {
     
     for (int i = 0; i < NUMBER_OF_TRAILS; i++) {
       Tetromino tetro = factory.getNext();
-      boolean[][] shapeTetro = null;  // TODO: get the shape of the tetromino here
+      boolean[][] shapeTetro = tetro.getShape();  // TODO: get the shape of the tetromino here
+
       
       // Expected shape of T-piece:
       // 0 0 0

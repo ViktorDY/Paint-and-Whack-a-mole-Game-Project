@@ -122,6 +122,7 @@ public class ColorWhackModel implements ViewableColorWhackModel, ControllableWha
     this.eventBus.post(new ModelChangedEvent(this));
   }
 
+  //Added if statements for what to do when clicking on empty square according to Oppgave 3
   @Override
   public void whack(CellPosition pos, LocalDateTime timeStamp) {
     Objects.requireNonNull(pos, "pos cannot be null");
@@ -134,11 +135,27 @@ public class ColorWhackModel implements ViewableColorWhackModel, ControllableWha
     if (Objects.equals(this.gameState, GameState.GAME_OVER)) {
       return;
     }
-
-    this.grid.set(pos, EMPYT_COLOR);
-    this.numberOfWhacks++;
-    this.eventBus.post(new ModelChangedEvent(this));
+    //First three lines of the following code were autocompleted by Copilot
+    if (Objects.equals(this.grid.get(pos), EMPYT_COLOR)) {
+      for (GridCell<Color> gc : this.grid) {
+        if (Objects.equals(gc.value(), EMPYT_COLOR)) {
+          if (Objects.equals(this.gameState, GameState.RUNNING)) {
+          this.grid.set(gc.pos(), this.getNewColor());
+        }
+        this.eventBus.post(new ModelChangedEvent(this));
+        }
+      }  
+    } else{
+      this.grid.set(pos, EMPYT_COLOR);
+      this.numberOfWhacks++;
+      this.eventBus.post(new ModelChangedEvent(this));
+    }
   }
+
+    
+
+    
+  
 
   private void goToGameOverFromRunningStateIfTimeOut(LocalDateTime timeStamp) {
     Objects.requireNonNull(timeStamp, "timeStamp cannot be null");

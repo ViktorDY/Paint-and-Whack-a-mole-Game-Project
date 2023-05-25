@@ -133,4 +133,8 @@ public final class Tetromino implements Iterable<GridCell<Character>> {
         this.pos
     );
   }
+
+  public boolean[][] getShape() {
+    return this.shape;
+  }
 }
